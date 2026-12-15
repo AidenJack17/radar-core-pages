@@ -1,0 +1,17 @@
+{
+  "id": "ulsan",
+  "name": "ULSAN INFORMATION RADAR",
+  "display_name": "울산 정보 레이더",
+  "new_hours": 24,
+  "categories": [
+    {"id": "government", "name": "정치·시정·행정", "icon": "landmark", "color": "#356df3"},
+    {"id": "economy", "name": "경제·금융·재정", "icon": "trend", "color": "#14b8a6"},
+    {"id": "industry", "name": "산업·기업", "icon": "factory", "color": "#8b65ef"},
+    {"id": "science", "name": "과학·기술·AI", "icon": "cpu", "color": "#f5a524"},
+    {"id": "city", "name": "도시·교통·인프라", "icon": "city", "color": "#36b7ed"},
+    {"id": "environment", "name": "환경·에너지", "icon": "leaf", "color": "#65ba58"},
+    {"id": "society", "name": "사회·복지·보건", "icon": "heart", "color": "#f27486"},
+    {"id": "culture", "name": "교육·문화·관광", "icon": "book", "color": "#5462ba"},
+    {"id": "external", "name": "중앙정부·대외 동향", "icon": "globe", "color": "#97a5bc"}
+  ]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RADAR Core</title>
+  <link rel="icon" href="./radar.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <aside id="sidebar" aria-label="탐색 메뉴">
+    <div class="brand"><img src="./radar.svg" alt="" width="35" height="35">RADAR <span>Core</span>
+      <button class="icon-btn mobile" id="close-nav" aria-label="메뉴 닫기" data-icon="x"></button>
+    </div>
+    <nav>
+      <button class="nav-item" id="home" data-icon="grid">대시보드</button>
+      <h2>분야별 탐색</h2>
+      <div id="categories"></div>
+    </nav>
+    <div class="sidebar-bottom">
+      <button id="settings" class="nav-item" data-icon="settings">AI 엔진 설정<span class="connection">미연결</span></button>
+    </div>
+  </aside>
+  <button id="shade" aria-label="메뉴 닫기" tabindex="-1"></button>
+  <div class="page">
+    <header>
+      <button class="icon-btn" id="menu" aria-label="메뉴 전환" aria-controls="sidebar" data-icon="panel"></button>
+      <span class="divider"></span>
+      <button id="project" aria-label="프로젝트 선택">
+        <span id="project-name">RADAR Core</span><span data-icon="down"></span>
+      </button>
+      <span id="test" hidden data-icon="flask">테스트 데이터</span>
+      <span class="divider"></span>
+      <button id="refresh" class="icon-btn" aria-label="데이터 새로고침" title="데이터 새로고침" data-icon="refresh"></button>
+    </header>
+    <main>
+      <p id="notice" role="status">데이터를 불러오고 있습니다.</p>
+      <div id="dashboard" hidden>
+        <div class="heading">
+          <h1>대시보드</h1>
+          <span id="as-of" data-icon="calendar"><span></span></span>
+        </div>
+        <section class="metrics" aria-label="프로젝트 전체 지표"></section>
+        <div class="workspace">
+          <section class="card feed">
+            <div class="card-heading">
+              <h2>정보 목록 <span id="count" aria-live="polite"></span></h2>
+              <label class="sort" data-icon="sort">
+                <select id="sort" aria-label="정렬 기준">
+                  <option value="newest">최신순</option><option value="oldest">오래된순</option>
+                </select>
+              </label>
+            </div>
+            <div class="controls">
+              <label class="search" data-icon="search">
+                <input type="search" id="search" aria-label="정보 검색" placeholder="제목, 내용, 정보원 검색" autocomplete="off">
+              </label>
+              <label class="filter" data-icon="filter">
+                <select id="status" aria-label="정보 상태">
+                  <option value="all">전체 상태</option><option value="new">신규</option>
+                  <option value="done">분석 완료</option><option value="pending">미분석</option>
+                </select>
+              </label>
+            </div>
+            <div id="active" hidden><button id="reset" data-icon="x">필터 초기화</button></div>
+            <div id="items"></div>
+            <div id="paging" aria-label="페이지 선택"></div>
+          </section>
+          <section class="card distribution">
+            <div class="card-heading"><h2>분야별 정보 분포</h2><span data-icon="pie"></span></div>
+            <div class="chart" aria-hidden="true">
+              <svg viewBox="0 0 200 200" id="ring"></svg>
+              <div><span>전체 정보</span><strong id="sum"></strong></div>
+            </div>
+            <div id="legend"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="card-heading"><h2 id="modal-title"></h2>
+      <button class="icon-btn" id="close" data-icon="x" aria-label="닫기" autofocus></button>
+    </div>
+    <div id="modal-body"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
