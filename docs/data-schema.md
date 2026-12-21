@@ -1,4 +1,4 @@
-# 데이터 규격 · Task 001
+# RADAR Core 데이터 규격
 
 파일은 UTF-8로 저장합니다. ID는 프로젝트 내부에서 자료 종류별로 유일한 비어 있지 않은 문자열입니다. 다른 프로젝트를 함께 참조할 때는 프로젝트 ID를 같이 사용합니다.
 
@@ -12,7 +12,7 @@
 | name / display_name | 상단 프로젝트 이름 / 선택 창과 탭 제목 |
 | new_hours | 신규 판정 구간의 시간 수, 양의 정수 |
 | categories | 1개 이상의 분야 배열. 각 항목에 id, name, color(6자리 HEX), 선택적 icon 키 사용 |
-| press_board | 울산 프로필의 게시판 설정. 정보원 이름, 목록 주소, 담당부서와 분야 ID의 대응을 지정 |
+| press_board | 울산 프로필의 게시판 설정. `name`은 정보원 표시 이름, `list_url`은 목록 주소, `department_categories`는 담당부서와 분야 ID의 대응 |
 
 ## 원천 정보
 
@@ -51,7 +51,7 @@
 
 일반 빌드는 개발용 카탈로그에 가상 자료를 포함합니다. 공개 빌드에서는 `is_test: true`인 원천과 분석을 먼저 제외하고 아래 집계를 다시 계산합니다. 출력은 별도 디렉터리에 생성되며 원천 파일과 개발용 카탈로그는 보존합니다.
 
-`web/data/catalog.json`은 engines와 projects 배열을 담습니다. 각 프로젝트에는 profile, sources, analyses, as_of, counts, metrics가 있습니다. 원천 사본에만 is_new와 analyzed를 추가합니다. 수집 시각과 분석 생성 시각을 각각 내림차순 정렬합니다.
+개발용 `web/data/catalog.json`과 공개 출력 경로 아래의 `data/catalog.json`은 같은 형식을 사용합니다. 카탈로그의 `engines`는 엔진 ID·이름·상태를 담고, 각 `projects` 항목은 `profile`, `sources`, `analyses`, `as_of`, `counts`, `metrics`로 구성됩니다. 원천 사본에만 `is_new`와 `analyzed`를 추가합니다. 원천은 수집 시각, 결과는 분석 생성 시각 내림차순으로 정렬합니다.
 
 - 기준 시각 T는 가장 늦은 수집 시각입니다. 자료가 비면 T는 null이며 지표는 모두 0입니다.
 - 신규는 **T − new_hours < 수집 시각 ≤ T**로 계산합니다. 현재 PC 시계에 따라 가상 자료가 오래되어도 테스트 결과는 같습니다.

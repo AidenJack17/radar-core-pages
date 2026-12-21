@@ -1,43 +1,52 @@
-# RADAR Core 시스템 구조
+# RADAR Core 아키텍처
 
-## Task 001의 데이터 흐름
+RADAR Core는 프로젝트 프로필, 원천 자료, 분석 결과를 읽어 브라우저용 정적 카탈로그를 생성합니다. 현재 등록된 프로젝트는 **ULSAN INFORMATION RADAR**입니다. 원천과 분석은 프로젝트별 파일로 보관하고, 웹 화면은 카탈로그의 공통 형식을 사용합니다.
 
-```text
-projects/<id>/profile.yaml ── core/profiles.py ─┐
-data/<id>/sources.json ───┐                     │
-                          ├─ core/storage.py ───┼─ core/build.py → web/data/catalog.json
-data/<id>/analyses.json ──┘                     │                        ↓
-                             core/analysis.py ──┘                 web/index.html
-                                                                   + app.js
+## 데이터 흐름
+
+```mermaid
+flowchart LR
+    Board["울산시 공식 보도자료 게시판"] --> Press["울산 수집기"]
+    Profile["프로젝트 프로필"] --> Press
+    Profile --> Build["검증 및 집계"]
+    Press --> Sources["원천 JSON"]
+    Sources --> Build
+    Analyses["분석 결과 JSON"] --> Build
+    Build --> Dev["개발용 카탈로그"]
+    Build --> Public["실제 자료만 담은 공개용 카탈로그"]
+    Dev --> Local["로컬 웹 화면"]
+    Public --> Pages["GitHub Pages"]
 ```
 
-`radar.py build`는 프로필을 폴더명 순으로 읽고 모든 입력을 검증한 뒤 카탈로그 하나를 작성합니다. `serve`는 같은 빌드를 수행하고 web 디렉터리만 로컬 HTTP로 제공합니다. 브라우저는 상대 경로로 카탈로그를 가져옵니다. 데이터베이스, 별도 API 서버, 외부 CDN이 필요하지 않습니다.
-
-| 계층 | 현재 책임 | 다음 확장 지점 |
+| 계층 | 현재 구현 | 주요 파일 |
 |---|---|---|
-| 수집 | 울산시 보도자료 수집기와 준비된 테스트 JSON을 입력으로 사용 | 다른 정보원도 동일한 원천 규격으로 출력 |
-| 처리 | 식별자·참조·시각 검증, 정렬, 분야와 상태 집계 | 중복 검사 및 정규화 규칙 |
-| 분석 | 공통 요청·결과·어댑터 계약, 엔진 등록표, 예시 이력 조회 | 검증된 어댑터를 등록해 명시적으로 실행 |
-| 저장 | 프로젝트별 원천·결과 분리, 파생 카탈로그 생성 | 별도 실행 이력과 처리 결과 보존 |
-| 표시 | app.js 화면 제어, filters.js 검색, charts.js 시각화, icons.js 아이콘 | 프로필과 입력 자료에 따른 동일 화면 재사용 |
+| 수집 | 공식 게시판 첫 페이지의 응답 검증, 게시물 ID 기준 추가, 프로필의 담당부서 규칙 적용 | [울산 수집기](../projects/ulsan/press.py) · [울산 프로필](../projects/ulsan/profile.yaml) |
+| 가공 | 분야·참조·시각 검증, 정렬, 상태·분포 집계 | [프로필 로더](../core/profiles.py) · [저장 모듈](../core/storage.py) · [빌드 모듈](../core/build.py) |
+| 분석 | 공통 요청·결과 계약, 엔진 등록 및 상태 표시, 저장된 분석 이력 조회 | [분석 모듈](../core/analysis.py) |
+| 저장 | 원천·분석을 독립 파일로 보관하고 파생 JSON을 빌드할 때 갱신 | [원천 자료](../data/ulsan/sources.json) · [분석 데이터](../data/ulsan/analyses.json) · [데이터 규격](data-schema.md) |
+| 표시 | 정적 HTML과 ES 모듈이 상대 경로로 카탈로그를 읽고 검색·필터·상세와 차트 제공 | [화면 제어](../web/app.js) · [필터](../web/filters.js) · [차트](../web/charts.js) · [아이콘](../web/icons.js) |
 
-## 프로젝트 추가 방식
+Python은 파일 검증, 집계와 정적 빌드를 담당합니다. 브라우저는 `data/catalog.json`을 읽어 화면 안에서 검색과 필터를 처리합니다. 개발 서버는 `web/`을 로컬 HTTP로 제공하고, GitHub Pages는 공개용 출력 디렉터리를 제공합니다. 두 경로 모두 정적 파일로 작동합니다.
 
-1. `projects/<id>/profile.yaml`에 이름, 신규 시간, 분야 목록을 작성합니다. 프로필 ID와 폴더 이름이 같아야 합니다.
-2. `data/<id>/`에 sources.json과 analyses.json을 만듭니다. 자료가 없으면 각각 빈 배열을 넣습니다.
-3. 빌드하면 상단 프로젝트 선택 목록에 포함됩니다. 첫 프로젝트가 기본으로 열리고, 전환 시 이전 목록 필터는 초기화됩니다. 엔진 선택은 페이지 실행 중 프로젝트별로 구분됩니다.
+## 개발용 출력과 공개용 출력
 
-추가 패키지 없이 빌드할 수 있도록 프로필 문법을 JSON 호환 범위로 한정했습니다. 등록된 아이콘이 없는 분야에는 기본 격자 아이콘을 표시합니다. 울산 전용 분류와 명칭은 프로필에 있습니다.
+| 구분 | 파일 위치 | 포함 범위 |
+|---|---|---|
+| 개발용 | `web/data/catalog.json` | 실제 자료와 테스트 자료, 등록된 분석 이력 |
+| 공개용 | 별도 출력 경로의 `data/catalog.json` | 실제 자료 및 해당 분석 이력 |
 
-`radar.py collect-ulsan`은 `projects/ulsan/press.py`를 호출합니다. 수집기는 공식 목록 첫 페이지를 읽어 분석 이력과 분리된 원천 자료에 신규 ID만 추가합니다. 그 뒤 일반 빌드 경로로 카탈로그를 갱신합니다. 동시에 실행된 두 수집기의 쓰기는 잠금 파일로 차단하며, JSON 파일은 완성된 임시 파일로 교체합니다.
+공개 빌드는 테스트 원천과 테스트 분석을 제거한 뒤 집계하고, 정적 화면 파일과 생성된 카탈로그만 배포용 디렉터리에 넣습니다. 저장 계층은 원천과 분석의 테스트 여부가 일치해야 한다고 검증합니다. 수집 작업은 게시물 ID 기준으로 신규 원천을 추가하고, 원천과 카탈로그의 JSON은 완성된 파일을 교체하는 방식으로 기록합니다. [데이터 규격](data-schema.md) · [운영 가이드](operations.md)
+
+## 프로젝트 프로필과 확장 지점
+
+프로필은 JSON 호환 YAML로 읽습니다. 프로필 ID는 `projects/<id>/`의 디렉터리 이름과 일치해야 합니다. 새 프로젝트를 등록하려면 프로필과 `data/<id>/sources.json`, `data/<id>/analyses.json`을 제공하세요. 자료가 없을 때는 빈 배열로 시작할 수 있습니다.
+
+빌드가 프로필을 디렉터리 이름순으로 읽습니다. 화면은 첫 프로젝트를 기본으로 열고, 전환하면 이전 목록 조건을 초기화합니다. 프로필에 등록된 아이콘이 없으면 격자 아이콘을 표시합니다. 울산 전용 게시판과 분류 규칙은 울산 프로필과 수집기에 있습니다. 실제 두 번째 프로젝트의 운영 상태는 [로드맵](roadmap.md)에 기록합니다.
 
 ## 분석 엔진 경계
 
-`core/analysis.py`의 Request는 프로젝트 ID, 원천 ID, 입력 텍스트, 프롬프트 버전을 담습니다. Analyzer 프로토콜의 analyze가 Result를 반환하는 구조입니다. 후보의 식별자와 표시 이름은 ENGINES에서 관리합니다.
+[분석 모듈](../core/analysis.py)의 `Request`는 프로젝트 ID, 원천 ID, 입력 텍스트와 프롬프트 버전을 담습니다. `Analyzer`의 `analyze`가 공통 `Result`를 반환하는 계약을 정의합니다. 결과와 상태의 상세 필드는 [데이터 규격](data-schema.md#분석-이력)에 있습니다.
 
-- Rule-based, Manual ChatGPT, Codex, Gemini Free API, Ollama Local, ChatGPT Account는 모두 어댑터가 비어 있고 상태는 `not_configured`입니다.
-- 분석 요청을 보내는 실행 경로가 없습니다. 기본 엔진, 자동 대체, 계정 인증, API 키, 과금 설정도 없습니다.
-- `fixture`는 테스트 결과의 출처 표시입니다. 사용자가 실행할 수 있는 엔진 목록에는 포함되지 않습니다.
-- 향후 연결 단계에서 인증 및 준비 상태 확인, 오류 처리, 수동 파일 교환과 실행 이력을 구현합니다. 실제 준비 확인을 마친 어댑터만 연결해야 합니다.
+Rule-based, Manual ChatGPT, Codex, Gemini Free API, Ollama Local, ChatGPT Account가 후보로 등록되어 있으며, 모두 `not_configured`입니다. 화면의 프로젝트별 엔진 선택은 현재 페이지 세션 동안만 유지됩니다. `fixture`는 개발용 분석 예시의 출처 표시에 사용합니다.
 
-정적 카탈로그는 소규모 테스트에 맞춰 프로젝트 자료를 한 번에 읽습니다. 자료가 늘거나 공개 범위가 다르면 프로젝트별 출력 분리와 공개 필드 선별을 먼저 검토합니다.
+현재 단계는 공통 계약·선택 UI·이력 조회까지 구현했습니다. 실제 호출, 인증, 자동 대체, 수동 결과 파일 교환은 후속 과제입니다. 지금은 프로젝트별 자료가 하나의 카탈로그에 들어가므로, 프로젝트 수나 자료 규모가 커지면 출력 분리와 공개 필드 선별을 검토합니다.
