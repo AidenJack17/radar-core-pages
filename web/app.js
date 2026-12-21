@@ -1,6 +1,6 @@
 import {icon} from "./icons.js";
 import {sparkline, donut} from "./charts.js";
-import {filterRecords} from "./filters.js";
+import {filterRecords} from "./filters.js?v=2";
 
 const $ = selector => document.querySelector(selector);
 const pageSize = 8;
@@ -195,7 +195,9 @@ function detail(row) {
   const coverage = {full:"전체 본문", partial:"일부 본문", summary:"요약", title:"제목", metadata:"메타데이터"};
   const dl = el("dl");
   const info = [
-    ["자료 ID", row.id], ["정보원", row.source], ["발표일", row.published_on],
+    ["자료 ID", row.id], ["정보원", row.source],
+    ...(row.department ? [["담당부서", row.department]] : []),
+    ["게시·발표일", row.published_on],
     ["사건 발생일", row.event_on], ["수집 시각", row.collected_at.replace("T", " ")],
     ["확보 범위", coverage[row.coverage]]
   ];

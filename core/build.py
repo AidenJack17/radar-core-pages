@@ -1,11 +1,10 @@
-import json
 from collections import Counter
 from datetime import timedelta
 from pathlib import Path
 
 from .analysis import ENGINES, Status
 from .profiles import load_profile
-from .storage import load_records, timestamp
+from .storage import load_records, timestamp, write_json
 
 
 def summarize(profile: dict, sources: list, analyses: list) -> dict:
@@ -59,6 +58,5 @@ def build(root: Path) -> Path:
                for key, engine in ENGINES.items()]
     output = root / "web" / "data" / "catalog.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps({"projects": projects, "engines": engines},
-                                 ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json(output, {"projects": projects, "engines": engines})
     return output

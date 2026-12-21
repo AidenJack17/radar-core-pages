@@ -12,6 +12,19 @@
     {"id": "environment", "name": "환경·에너지", "icon": "leaf", "color": "#65ba58"},
     {"id": "society", "name": "사회·복지·보건", "icon": "heart", "color": "#f27486"},
     {"id": "culture", "name": "교육·문화·관광", "icon": "book", "color": "#5462ba"},
-    {"id": "external", "name": "중앙정부·대외 동향", "icon": "globe", "color": "#97a5bc"}
-  ]
+    {"id": "external", "name": "중앙정부·대외 동향", "icon": "globe", "color": "#97a5bc"},
+    {"id": "unclassified", "name": "미분류", "icon": "grid", "color": "#64748b"}
+  ],
+  "press_board": {
+    "name": "울산광역시 보도자료",
+    "list_url": "https://www.ulsan.go.kr/u/rep/bbs/list.do?bbsId=BBS_0000000000000027&mId=001004003001000000",
+    "department_categories": {
+      "관광과": "culture",
+      "울산박물관": "culture",
+      "예산담당관": "economy",
+      "광역트램교통과": "city",
+      "에너지산업과": "environment",
+      "보건의료정책과": "society"
+    }
+  }
 }

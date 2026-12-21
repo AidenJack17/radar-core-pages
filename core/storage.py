@@ -1,11 +1,27 @@
+import json
 from datetime import date, datetime
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 from .analysis import Result, Status
 from .profiles import index_by_id, read_json
 
 COVERAGE = {"full", "partial", "summary", "title", "metadata"}
+
+
+def write_json(path: Path, data) -> None:
+    payload = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    if path.exists() and path.read_bytes() == payload:
+        return
+    handle = NamedTemporaryFile(dir=path.parent, delete=False)
+    temporary_path = Path(handle.name)
+    try:
+        with handle:
+            handle.write(payload)
+        temporary_path.replace(path)
+    finally:
+        temporary_path.unlink(missing_ok=True)
 
 
 def timestamp(value: str) -> datetime:
@@ -28,6 +44,9 @@ def load_records(directory: Path, profile: dict) -> tuple[list, list]:
             raise ValueError(f"출처, 제목 또는 테스트 여부 오류: {row['id']}")
         if not isinstance(row["content"], str):
             raise ValueError("content는 문자열이어야 합니다.")
+        department = row.get("department")
+        if department is not None and (not isinstance(department, str) or not department.strip()):
+            raise ValueError(f"담당부서는 비어 있지 않은 문자열이어야 합니다: {row['id']}")
         for key in ("published_on", "event_on"):
             if row[key] is not None:
                 date.fromisoformat(row[key])

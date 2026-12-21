@@ -5,7 +5,7 @@ export function filterRecords(records, { category, query, status, sort }) {
     if (status === "new" && !row.is_new) return false;
     if (status === "done" && !row.analyzed) return false;
     if (status === "pending" && row.analyzed) return false;
-    return !term || [row.title, row.source, row.content].some(
+    return !term || [row.title, row.source, row.department ?? "", row.content].some(
       value => value.toLowerCase().includes(term)
     );
   });

@@ -12,6 +12,7 @@
 | name / display_name | 상단 프로젝트 이름 / 선택 창과 탭 제목 |
 | new_hours | 신규 판정 구간의 시간 수, 양의 정수 |
 | categories | 1개 이상의 분야 배열. 각 항목에 id, name, color(6자리 HEX), 선택적 icon 키 사용 |
+| press_board | 울산 프로필의 게시판 설정. 정보원 이름, 목록 주소, 담당부서와 분야 ID의 대응을 지정 |
 
 ## 원천 정보
 
@@ -21,14 +22,15 @@
 |---|---|
 | id / is_test | 원천 ID / 가상 자료 여부를 나타내는 불리언 |
 | title / source | 제목 / 정보원 표시 이름 |
+| department | 담당부서 명칭. 선택 사항이며 미확인 시 키를 생략하거나 null |
 | content | 해당 확보 범위에서 얻은 텍스트. 내용 미확보 시 빈 문자열 |
 | coverage | full 전체 본문, partial 일부 본문, summary 요약, title 제목, metadata 메타데이터 |
 | category | 프로필에 등록된 분야 ID 한 개 |
-| published_on / event_on | 발표일 / 사건 발생일. 각각 YYYY-MM-DD 또는 미상일 때 null |
+| published_on / event_on | 게시·발표일 / 사건 발생일. 각각 YYYY-MM-DD 또는 미상일 때 null |
 | collected_at | 수집 시각. 시간대가 포함된 ISO 8601 문자열 |
 | url | HTTP(S) 원문 주소. 미확보 시 null |
 
-미상인 발생일을 발표일로 채우지 않습니다. 테스트 제목과 정보원은 가상이며 모든 예시 URL은 null입니다. 프로필에 없는 분류는 빌드 오류로 처리합니다. 실제 미분류 자료를 도입할 때는 먼저 미분류 항목을 명시적으로 등록합니다.
+미상인 발생일을 발표일로 채우지 않습니다. 가상 예시의 URL은 null입니다. 실제 보도자료는 울산시 공식 게시판의 제목·담당부서·작성일자와 상세 페이지 주소를 저장합니다. 자료 ID는 `ulsan-press-` 뒤에 원본 게시물의 `dataId`를 붙입니다. 수집기는 기존 ID를 건너뛰고, 담당부서에 대응하는 분야가 없으면 `unclassified`에 저장합니다. 울산 프로필에는 이 항목이 ‘미분류’로 등록되어 있습니다. 프로필에 없는 분류는 빌드 오류로 처리합니다.
 
 ## 분석 이력
 

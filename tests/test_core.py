@@ -17,8 +17,9 @@ class DashboardTests(unittest.TestCase):
         self.sources, self.analyses = load_records(ROOT / "data/ulsan", self.profile)
 
     def test_fixture(self):
-        report = summarize(self.profile, self.sources, self.analyses)
-        self.assertTrue(all(x["is_test"] for x in self.sources + self.analyses))
+        sources = [row for row in self.sources if row["is_test"]]
+        analyses = [row for row in self.analyses if row["is_test"]]
+        report = summarize(self.profile, sources, analyses)
         self.assertEqual(len(report["counts"]), 9)
         self.assertEqual(sum(report["counts"].values()), 52)
         for name, count in (("total", 52), ("new", 12), ("analyzed", 32)):
@@ -26,6 +27,27 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual(value, count)
             self.assertEqual(sum(trend), count)
         self.assertNotIn("analyzed", self.sources[0])
+
+    def test_official_press_releases(self):
+        expected = {
+            "185860": ("culture", "울산박물관", "2026-12-18"),
+            "185677": ("environment", "에너지산업과", "2026-12-10"),
+            "185537": ("city", "광역트램교통과", "2026-12-03"),
+            "185070": ("economy", "예산담당관", "2026-11-11"),
+            "184531": ("government", "자치행정과", "2026-10-15"),
+        }
+        report = summarize(self.profile, self.sources, self.analyses)
+        official = [row for row in report["sources"]
+                    if row["id"].removeprefix("ulsan-press-") in expected]
+        self.assertEqual(len(official), 5)
+        for row in official:
+            post_id = row["id"].removeprefix("ulsan-press-")
+            self.assertFalse(row["is_test"])
+            self.assertEqual((row["category"], row["department"], row["published_on"]),
+                             expected[post_id])
+            self.assertIn(f"dataId={post_id}&", row["url"])
+            self.assertFalse(row["analyzed"])
+            self.assertEqual(row["coverage"], "title")
 
     def test_time_window_and_offsets(self):
         times = ["2026-12-14T06:30:00Z", "2026-12-14T06:30:01Z", "2026-12-15T15:30:00+09:00"]
@@ -72,6 +94,7 @@ class DashboardTests(unittest.TestCase):
             ([source, source], []),
             ([source], [result, result]),
             ([dict(source, category="unregistered")], []),
+            ([dict(source, department=" ")], []),
             ([dict(source, url="javascript:void(0)")], []),
             ([dict(source, collected_at="2026-12-15")], []),
             ([source], [dict(result, source_id="missing")]),

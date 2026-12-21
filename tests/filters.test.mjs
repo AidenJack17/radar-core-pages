@@ -23,9 +23,16 @@ test("본문, 정보원과 영문 대소문자 검색", () => {
 });
 
 test("상태별 건수와 정렬 원본 보존", () => {
-  assert.equal(find({status: "new"}).length, 12);
+  assert.equal(find({status: "new"}).length, sources.filter(row => row.is_new).length);
   assert.equal(find({status: "done"}).length, 32);
-  assert.equal(find({status: "pending"}).length, 20);
+  assert.equal(find({status: "pending"}).length, sources.length - 32);
   assert.equal(find({sort: "oldest"})[0].id, "sample-052");
-  assert.equal(find({})[0].id, "sample-001");
+  assert.equal(find({})[0].id, sources[0].id);
+});
+
+test("공식 보도자료의 담당부서와 분야를 함께 검색", () => {
+  const fromBoard = find({query: "울산광역시 보도자료"});
+  assert.ok(fromBoard.length >= 5 && fromBoard.every(row => !row.is_test));
+  assert.ok(find({query: "에너지산업과", category: "environment"}).some(row => row.id === "ulsan-press-185677"));
+  assert.equal(find({query: "에너지산업과", category: "industry"}).length, 0);
 });
