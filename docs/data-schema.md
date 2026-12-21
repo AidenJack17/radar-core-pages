@@ -49,6 +49,8 @@
 
 ## 표시용 카탈로그와 집계
 
+일반 빌드는 개발용 카탈로그에 가상 자료를 포함합니다. 공개 빌드에서는 `is_test: true`인 원천과 분석을 먼저 제외하고 아래 집계를 다시 계산합니다. 출력은 별도 디렉터리에 생성되며 원천 파일과 개발용 카탈로그는 보존합니다.
+
 `web/data/catalog.json`은 engines와 projects 배열을 담습니다. 각 프로젝트에는 profile, sources, analyses, as_of, counts, metrics가 있습니다. 원천 사본에만 is_new와 analyzed를 추가합니다. 수집 시각과 분석 생성 시각을 각각 내림차순 정렬합니다.
 
 - 기준 시각 T는 가장 늦은 수집 시각입니다. 자료가 비면 T는 null이며 지표는 모두 0입니다.

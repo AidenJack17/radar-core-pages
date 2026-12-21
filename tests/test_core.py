@@ -68,6 +68,39 @@ class DashboardTests(unittest.TestCase):
         self.assertTrue(all(e.adapter is None and e.status == Status.NOT_CONFIGURED
                             for e in ENGINES.values()))
 
+    def test_public_build_filters_records_before_aggregation(self):
+        sample = dict(self.sources[0], collected_at="2026-12-22T12:00:00+09:00")
+        real = next(row for row in self.sources if not row["is_test"])
+        real = dict(real, collected_at="2026-12-19T12:00:00+09:00")
+        sample_result = dict(self.analyses[0], created_at=sample["collected_at"])
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            profile_path = root / "projects/ulsan/profile.yaml"
+            profile_path.parent.mkdir(parents=True)
+            profile_path.write_text(json.dumps(self.profile), encoding="utf-8")
+            self.write_data(root / "data/ulsan", [sample, real], [sample_result])
+            web_dir = root / "web"
+            web_dir.mkdir()
+            (web_dir / "index.html").write_text("<h1>RADAR</h1>", encoding="utf-8")
+            development = build(root)
+            fixture_copy = development.with_name("fixture.json")
+            fixture_copy.write_text("[]", encoding="utf-8")
+            snapshot = development.read_bytes()
+
+            public = build(root, public_dir=root / "published")
+            project = read_json(public)["projects"][0]
+            self.assertEqual([row["id"] for row in project["sources"]], [real["id"]])
+            self.assertEqual(project["analyses"], [])
+            self.assertEqual(project["counts"], {real["category"]: 1})
+            self.assertEqual(project["as_of"], real["collected_at"])
+            self.assertEqual([project["metrics"][key][0] for key in ("total", "new", "analyzed")],
+                             [1, 1, 0])
+            self.assertTrue((public.parent.parent / "index.html").is_file())
+            self.assertFalse(public.with_name("fixture.json").exists())
+            self.assertEqual(development.read_bytes(), snapshot)
+            self.assertEqual(read_json(root / "data/ulsan/sources.json"), [sample, real])
+            self.assertEqual(read_json(root / "data/ulsan/analyses.json"), [sample_result])
+
     def test_other_project_empty_data(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -51,10 +51,13 @@ jobs:
             commit -m "Update Ulsan press releases"
           git push origin "HEAD:${GITHUB_REF}"
 
-      - name: Upload static dashboard
+      - name: Build public dashboard without test data
+        run: python radar.py build --public-dir "$RUNNER_TEMP/radar-public"
+
+      - name: Upload public dashboard
         uses: actions/upload-pages-artifact@v4
         with:
-          path: web
+          path: ${{ runner.temp }}/radar-public
           retention-days: 1
 
   deploy:
