@@ -83,6 +83,166 @@
       },
       "sources": [
         {
+          "id": "ulsan-press-185985",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "‘2026년 하반기 구급대원 감염관리위원회’개최",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "남부소방서",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185985",
+          "published_on": "2026-12-24",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-185984",
+          "is_test": false,
+          "category": "culture",
+          "title": "울산박물관, 2027년 시설 대관 신청 접수",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "울산박물관",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185984",
+          "published_on": "2026-12-24",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-185983",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "2026년 공무원 자원봉사 유공자에 상장 수여",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "자치행정과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185983",
+          "published_on": "2026-12-24",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-185982",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "‘2026년 6급 중견관리자 양성과정’수료식 개최",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "인재교육과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185982",
+          "published_on": "2026-12-24",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-185981",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산소방본부, 신임 소방공무원 28명 임용",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "울산소방본부",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185981",
+          "published_on": "2026-12-24",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-185980",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "2027년 공공예식 참여 예비부부 10쌍 모집",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "분권인구정책과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185980",
+          "published_on": "2026-12-24",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-185979",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "‘2027 카누 스프린트 아시아선수권대회’준비 박차",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "체육지원과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185979",
+          "published_on": "2026-12-24",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-185978",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "공적 항공 적립금(마일리지)으로 지역에 따뜻한 온기 전해",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "총무과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185978",
+          "published_on": "2026-12-24",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-185977",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산광역시 보도자료(2026년 12월 24일)",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "공보담당관",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185977",
+          "published_on": "2026-12-24",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-185973",
+          "is_test": false,
+          "category": "environment",
+          "title": "남구 옥동 일원 분산에너지특화지역 2기 지정",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "에너지산업과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=185973",
+          "published_on": "2026-12-23",
+          "event_on": null,
+          "collected_at": "2026-12-26T02:49:32+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
           "id": "ulsan-press-185901",
           "is_test": false,
           "category": "culture",
@@ -95,7 +255,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -111,7 +271,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -127,7 +287,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -143,7 +303,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -159,7 +319,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -175,7 +335,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -191,7 +351,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -207,7 +367,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -223,7 +383,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -239,7 +399,7 @@
           "published_on": "2026-12-21",
           "event_on": null,
           "collected_at": "2026-12-21T21:13:58+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -255,7 +415,7 @@
           "published_on": "2026-12-18",
           "event_on": null,
           "collected_at": "2026-12-21T21:07:07+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -271,7 +431,7 @@
           "published_on": "2026-12-10",
           "event_on": null,
           "collected_at": "2026-12-21T21:07:07+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -287,7 +447,7 @@
           "published_on": "2026-12-03",
           "event_on": null,
           "collected_at": "2026-12-21T21:07:07+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -303,7 +463,7 @@
           "published_on": "2026-11-11",
           "event_on": null,
           "collected_at": "2026-12-21T21:07:07+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -319,7 +479,7 @@
           "published_on": "2026-10-15",
           "event_on": null,
           "collected_at": "2026-12-21T21:07:07+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -1457,11 +1617,11 @@
           "is_test": true
         }
       ],
-      "as_of": "2026-12-21T21:13:58+09:00",
+      "as_of": "2026-12-26T02:49:32+09:00",
       "counts": {
-        "culture": 6,
-        "unclassified": 6,
-        "environment": 7,
+        "unclassified": 14,
+        "culture": 7,
+        "environment": 8,
         "society": 5,
         "city": 7,
         "economy": 8,
@@ -1472,24 +1632,24 @@
       },
       "metrics": {
         "total": [
-          67,
+          77,
           [
-            2,
-            4,
-            7,
-            3,
-            7,
-            11,
+            9,
+            9,
             0,
             0,
             0,
             0,
             0,
-            15
+            15,
+            0,
+            0,
+            0,
+            10
           ]
         ],
         "new": [
-          15,
+          10,
           [
             0,
             0,
@@ -1502,18 +1662,18 @@
             0,
             0,
             0,
-            15
+            10
           ]
         ],
         "analyzed": [
           32,
           [
-            1,
-            2,
-            5,
-            1,
-            5,
-            7,
+            6,
+            6,
+            0,
+            0,
+            0,
+            0,
             0,
             0,
             0,
