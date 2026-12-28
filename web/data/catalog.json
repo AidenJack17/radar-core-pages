@@ -83,6 +83,166 @@
       },
       "sources": [
         {
+          "id": "ulsan-press-186031",
+          "is_test": false,
+          "category": "city",
+          "title": "동해선 광역전철 태화강~북울산 구간 12월 31일 개통",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "광역트램교통과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186031",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186018",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "겨울철 야영장(캠핑장) 화재예방 현장 안전지도",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "동부소방서",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186018",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186017",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "태화강 익수자 구한 시민 2명에 감사패 수여",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "중부소방서",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186017",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186016",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산소방본부,‘2026년 울산 최강소방팀’선발",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "소방본부",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186016",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186015",
+          "is_test": false,
+          "category": "culture",
+          "title": "12월 문화가 있는 날 영화‘오펜하이머’상영",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "울산박물관",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186015",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186014",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "‘작은도서관, 큰 이야기를 펼치다 전(展)’",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "울산도서관",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186014",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186013",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "유통 한우확인검사서 전부‘한우’확인",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "보건환경연구원",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186013",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186012",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산시‘돌티미늪’2027년 생태계보전부담금 반환사업 선정",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "환경정책과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186012",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186011",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산시,‘2026년 일자리창출 우수 강소기업’선정",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "경제창업과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186011",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186010",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산광역시 보도자료(2026년 12월 28일)",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "공보담당관",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186010",
+          "published_on": "2026-12-28",
+          "event_on": null,
+          "collected_at": "2026-12-29T06:33:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
           "id": "ulsan-press-185985",
           "is_test": false,
           "category": "unclassified",
@@ -95,7 +255,7 @@
           "published_on": "2026-12-24",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -111,7 +271,7 @@
           "published_on": "2026-12-24",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -127,7 +287,7 @@
           "published_on": "2026-12-24",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -143,7 +303,7 @@
           "published_on": "2026-12-24",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -159,7 +319,7 @@
           "published_on": "2026-12-24",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -175,7 +335,7 @@
           "published_on": "2026-12-24",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -191,7 +351,7 @@
           "published_on": "2026-12-24",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -207,7 +367,7 @@
           "published_on": "2026-12-24",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -223,7 +383,7 @@
           "published_on": "2026-12-24",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -239,7 +399,7 @@
           "published_on": "2026-12-23",
           "event_on": null,
           "collected_at": "2026-12-26T02:49:32+09:00",
-          "is_new": true,
+          "is_new": false,
           "analyzed": false
         },
         {
@@ -1617,13 +1777,13 @@
           "is_test": true
         }
       ],
-      "as_of": "2026-12-26T02:49:32+09:00",
+      "as_of": "2026-12-29T06:33:34+09:00",
       "counts": {
-        "unclassified": 14,
-        "culture": 7,
+        "city": 8,
+        "unclassified": 22,
+        "culture": 8,
         "environment": 8,
         "society": 5,
-        "city": 7,
         "economy": 8,
         "government": 10,
         "industry": 10,
@@ -1632,17 +1792,17 @@
       },
       "metrics": {
         "total": [
-          77,
+          87,
           [
-            9,
-            9,
-            0,
             0,
             0,
             0,
             0,
             15,
             0,
+            0,
+            0,
+            10,
             0,
             0,
             10
@@ -1668,8 +1828,8 @@
         "analyzed": [
           32,
           [
-            6,
-            6,
+            0,
+            0,
             0,
             0,
             0,
