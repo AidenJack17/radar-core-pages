@@ -83,6 +83,118 @@
       },
       "sources": [
         {
+          "id": "ulsan-press-186095",
+          "is_test": false,
+          "category": "city",
+          "title": "울산시, 정의경 국토부 2차관에 지역 현안 건의",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "광역트램교통과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186095",
+          "published_on": "2026-12-31",
+          "event_on": null,
+          "collected_at": "2027-01-01T03:51:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186094",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산 북부소방서,‘2026년 종무식’개최",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "북부소방서",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186094",
+          "published_on": "2026-12-31",
+          "event_on": null,
+          "collected_at": "2027-01-01T03:51:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186093",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "《끝내지 못한 이야기–국민화가 이중섭》통한 특별한 경험 선사",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "울산시립미술관",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186093",
+          "published_on": "2026-12-31",
+          "event_on": null,
+          "collected_at": "2027-01-01T03:51:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186092",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "송년제야 행사와 함께 겨울철 안전문화 홍보 실시",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "안전정책관",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186092",
+          "published_on": "2026-12-31",
+          "event_on": null,
+          "collected_at": "2027-01-01T03:51:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186091",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산시,‘고유가 피해지원금 집행’우수 기관 선정",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "경제창업과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186091",
+          "published_on": "2026-12-31",
+          "event_on": null,
+          "collected_at": "2027-01-01T03:51:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186090",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산 국가지질공원 기후부 국가지질공원 후보지로 최종 선정",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "환경정책과",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186090",
+          "published_on": "2026-12-31",
+          "event_on": null,
+          "collected_at": "2027-01-01T03:51:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
+          "id": "ulsan-press-186089",
+          "is_test": false,
+          "category": "unclassified",
+          "title": "울산광역시 보도자료(2026년 12월 31일)",
+          "content": "",
+          "source": "울산광역시 보도자료",
+          "department": "공보담당관",
+          "coverage": "title",
+          "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004003001000000&bbsId=BBS_0000000000000027&dataId=186089",
+          "published_on": "2026-12-31",
+          "event_on": null,
+          "collected_at": "2027-01-01T03:51:34+09:00",
+          "is_new": true,
+          "analyzed": false
+        },
+        {
           "id": "ulsan-press-186083",
           "is_test": false,
           "category": "unclassified",
@@ -2097,11 +2209,11 @@
           "is_test": true
         }
       ],
-      "as_of": "2026-12-31T08:11:05+09:00",
+      "as_of": "2027-01-01T03:51:34+09:00",
       "counts": {
-        "unclassified": 41,
+        "city": 9,
+        "unclassified": 47,
         "culture": 9,
-        "city": 8,
         "environment": 8,
         "society": 5,
         "economy": 8,
@@ -2112,9 +2224,8 @@
       },
       "metrics": {
         "total": [
-          107,
+          114,
           [
-            0,
             0,
             15,
             0,
@@ -2123,16 +2234,18 @@
             10,
             0,
             0,
+            0,
             10,
             10,
-            10
+            17
           ]
         ],
         "new": [
-          10,
+          17,
           [
             0,
             0,
+            10,
             0,
             0,
             0,
@@ -2141,8 +2254,7 @@
             0,
             0,
             0,
-            0,
-            10
+            7
           ]
         ],
         "analyzed": [
